@@ -1,0 +1,42 @@
+# Requisitos para ML_models.ipynb y generar_datos_sinteticos.py
+# (no incluye TensorFlow/Keras: este notebook usa MLPClassifier de scikit-learn)
+#
+# Entorno con venv (Windows, Git Bash):
+#   python -m venv .venv
+#   .venv/Scripts/python -m pip install -r requirements_ML_models.txt
+#
+# Entorno con conda:
+#   conda create -n reincidencia python=3.11 -y
+#   conda activate reincidencia
+#   conda install -c conda-forge llvm-openmp -y     # libomp, requerido por xgboost en macOS
+#   pip install -r requirements_ML_models.txt
+#   python -m ipykernel install --user --name reincidencia
+#
+# No instalar numpy/xgboost con conda: trae numpy 2.x, incompatible con shap 0.46 y numba 0.60.
+# Versiones probadas: Python 3.11 y 3.12, numpy 1.26.4, pandas 2.1.4, scikit-learn 1.5.2,
+# imbalanced-learn 0.12.4, xgboost 2.1.4, optuna 5.1.0, shap 0.46.0.
+
+# Datos
+numpy>=1.24,<2
+pandas>=1.5,<2.2
+openpyxl>=3.1          # solo si los datos vienen en Excel
+
+# Visualización
+matplotlib>=3.7,<3.10
+seaborn>=0.13
+
+# Machine learning
+scipy>=1.10,<1.14
+scikit-learn==1.5.2
+imbalanced-learn>=0.12,<0.13
+xgboost>=2.0,<2.2
+optuna>=3.6
+joblib>=1.3
+
+# Interpretabilidad
+shap==0.46.0
+numba>=0.60,<0.61
+
+# Jupyter (ejecutar el notebook)
+ipykernel
+nbclient
